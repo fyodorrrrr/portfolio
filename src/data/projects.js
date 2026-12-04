@@ -159,6 +159,84 @@ export const projects = [
 },
 
 {
+  slug: "optiq",
+  title: "Optiq",
+  caption:
+    "Interactive computer vision platform for configuring algorithms, comparing real outputs, and inspecting processing pipelines.",
+  description:
+    "Optiq turns seven core computer vision topics—from edge detection, contrast histograms, and feature matching to eigenfaces, object detection, and segmentation—into an interactive web playground built for side-by-side experimentation.",
+
+  role:
+    "Solo Project · Full-stack, Computer Vision, Backend Systems, and Deployment",
+
+  problem:
+    "Learning computer vision usually means juggling disconnected scripts, fragile environment setups, and static diagrams, making it hard to build intuition for how parameters change an image or how competing algorithms compare. Meanwhile, most interactive demos treat algorithms as black boxes—hiding preprocessing, metrics, and code rather than letting you inspect real OpenCV and ML pipelines.",
+
+  built: [
+    "Engineered concurrency-safe image processing with rate limiting and request validation, controlling resource usage during simultaneous computer vision operations.",
+
+    "Developed interactive computer vision pipelines for feature matching and image segmentation, enabling users to configure algorithms, compare results, and explore processing techniques.",
+
+    "Designed lightweight and full execution modes to support live image processing and recorded ML experiments on resource-constrained hosting.",
+  ],
+
+  outcome:
+    "Delivered a full-stack computer vision platform covering 7 interactive modules with 70+ automated backend tests, live OpenCV processing (including custom-compiled SURF in Docker), and recorded eigenface, custom YOLO11n, and segmentation experiments—deployed on Vercel and Render.",
+
+  tech: [
+    "React",
+    "TypeScript",
+    "Python",
+    "FastAPI",
+    "OpenCV",
+    "scikit-learn",
+    "YOLO11",
+    "Docker",
+  ],
+
+  thumbnail: {
+    src: "/assets/works/optiq/hero.png",
+    width: 2940,
+    height: 1616,
+  },
+
+  video: "/assets/works/optiq/demo.mp4",
+
+  gallery: [
+    {
+      type: "video",
+      src: "/assets/works/optiq/demo.mp4",
+      poster: "/assets/works/optiq/hero.png",
+      alt: "Optiq interactive computer vision platform demo walkthrough",
+      width: 1280,
+      height: 720,
+    },
+    {
+      src: "/assets/works/optiq/hero.png",
+      alt: "Optiq landing page featuring the pixel mascot and Computer vision, explored headline",
+      width: 2940,
+      height: 1616,
+    },
+    {
+      src: "/assets/works/optiq/lab-map.png",
+      alt: "Optiq interactive lab map showing Foundations and Features & recognition labs with Object detection preview",
+      width: 2940,
+      height: 1612,
+    },
+    {
+      src: "/assets/works/optiq/pixel-inspector.png",
+      alt: "Optiq Lab 1 workspace inspecting pixel coordinates, 9x9 neighborhood, and OpenCV RGB and BGR values",
+      width: 2940,
+      height: 1618,
+    },
+  ],
+
+  github: "https://github.com/fyodorrrrr/optiq",
+  demo: "#",
+  featured: false,
+},
+
+{
   slug: "equiped",
   title: "EquipED",
   caption: "AI-assisted evaluation of learning materials with human feedback.",

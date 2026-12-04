@@ -6,7 +6,7 @@ export const metadata = { title: "Projects" };
 
 export default function ProjectsPage() {
   return (
-    <div className="project-detail">
+    <div className="project-detail projects-archive-page">
       <a href="#main-content" className="skip-link">Skip to content</a>
       <div className="project-detail-bar case-links">
         <CurtainLink href="/#projects">← Back</CurtainLink>

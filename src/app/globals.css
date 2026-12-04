@@ -766,6 +766,7 @@ button.masthead-activity { font: inherit; cursor: pointer; }
   .projects-more:focus-visible svg { transform: none; }
 }
 
+.projects-archive-page { --prose-max: var(--content-max); }
 .projects-archive {
   width: 100%;
   max-width: var(--prose-max);
