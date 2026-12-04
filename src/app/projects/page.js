@@ -28,6 +28,7 @@ export default function ProjectsPage() {
                 sizes="(max-width: 780px) 92vw, 44vw"
                 autoplayVideo
                 frameless
+                priority
               />
             ))}
           </div>

@@ -15,6 +15,7 @@ export function ProjectCard({
   includeId = true,
   autoplayVideo = false,
   frameless = false,
+  priority = false,
 }) {
   const videoRef = useRef(null);
   const [playing, setPlaying] = useState(false);
@@ -80,6 +81,7 @@ export function ProjectCard({
           height={project.thumbnail.height}
           sizes={sizes}
           quality={95}
+          priority={priority}
         />
       ) : (
         <div className="plate-placeholder mono">{project.title}</div>
@@ -142,6 +144,7 @@ export function ProjectCard({
 
 export default function Projects() {
   const featured = projects.filter((project) => project.featured);
+  const archiveOnly = projects.filter((project) => !project.featured && project.thumbnail);
   const hasMore = featured.length < projects.length;
   const [activeSlug] = useScrollSpy(".project-card", featured[0]?.slug ?? "");
 
@@ -201,6 +204,25 @@ export default function Projects() {
           )}
         </div>
       </div>
+      {archiveOnly.length > 0 && (
+        <div
+          aria-hidden="true"
+          style={{ position: "fixed", width: 0, height: 0, overflow: "hidden", opacity: 0, pointerEvents: "none" }}
+        >
+          {archiveOnly.map((project) => (
+            <Image
+              key={project.slug}
+              src={project.thumbnail.src}
+              alt=""
+              width={project.thumbnail.width}
+              height={project.thumbnail.height}
+              sizes="(max-width: 780px) 92vw, 44vw"
+              quality={95}
+              loading="eager"
+            />
+          ))}
+        </div>
+      )}
     </section>
   );
 }
