@@ -20,6 +20,7 @@ export default function Footer() {
             <h2 id="footer-explore">Explore</h2>
             <ul>
               <li><a href="#projects">Work</a></li>
+              <li><CurtainLink href="/projects">All projects</CurtainLink></li>
               <li><a href="#about">About</a></li>
               <li><CurtainLink href="/credentials">Credentials</CurtainLink></li>
             </ul>

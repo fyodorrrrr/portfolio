@@ -19,13 +19,19 @@ export function ProjectCard({
 }) {
   const videoRef = useRef(null);
   const [playing, setPlaying] = useState(false);
+  const [conserveData, setConserveData] = useState(false);
   const hasVideo = Boolean(project.video);
 
   useEffect(() => {
     const video = videoRef.current;
-    if (!video || !hasVideo || !autoplayVideo) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    if (navigator.connection?.saveData) return;
+    if (!video || !hasVideo) return;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const saveData = Boolean(navigator.connection?.saveData);
+    if (reduced || saveData) {
+      setConserveData(true);
+      return;
+    }
+    if (!autoplayVideo) return;
 
     if (!("IntersectionObserver" in window)) {
       video.play().catch(() => {});
@@ -80,7 +86,7 @@ export function ProjectCard({
           width={project.thumbnail.width}
           height={project.thumbnail.height}
           sizes={sizes}
-          quality={95}
+          quality={85}
           priority={priority}
         />
       ) : (
@@ -94,7 +100,7 @@ export function ProjectCard({
           muted
           loop
           playsInline
-          preload={autoplayVideo ? "auto" : "metadata"}
+          preload={conserveData ? "none" : autoplayVideo ? "auto" : "metadata"}
           onPlaying={() => setPlaying(true)}
           aria-hidden="true"
           className={playing ? "project-shot-video is-playing" : "project-shot-video"}
@@ -178,7 +184,8 @@ export default function Projects() {
           {hasMore && (
             <div className="projects-more-wrap projects-more-wrap--desktop">
               <CurtainLink href="/projects" className="projects-more">
-                View all projects
+                <span>View all projects</span>
+                <span className="projects-more-count">{projects.length}</span>
                 <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
                   <path d="M3 8h10M8 3l5 5-5 5" />
                 </svg>
@@ -195,7 +202,8 @@ export default function Projects() {
           {hasMore && (
             <div className="projects-more-wrap projects-more-wrap--mobile">
               <CurtainLink href="/projects" className="projects-more">
-                View all projects
+                <span>View all projects</span>
+                <span className="projects-more-count">{projects.length}</span>
                 <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
                   <path d="M3 8h10M8 3l5 5-5 5" />
                 </svg>
@@ -217,7 +225,7 @@ export default function Projects() {
               width={project.thumbnail.width}
               height={project.thumbnail.height}
               sizes="(max-width: 780px) 92vw, 44vw"
-              quality={95}
+              quality={85}
               loading="eager"
             />
           ))}

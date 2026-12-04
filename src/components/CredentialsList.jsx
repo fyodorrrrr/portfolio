@@ -4,6 +4,13 @@ import { useEffect, useRef, useState } from "react";
 import CredentialModal from "./CredentialModal";
 import CurtainLink from "./CurtainLink";
 
+// Short tab labels keep the /credentials filter bar scannable on a single row.
+const SHORT_CATEGORY_LABELS = {
+  "Certifications & Training": "Certifications",
+  "Hackathons & Competitions": "Hackathons",
+  "Participations & Events": "Events",
+};
+
 // Recognitions lead the unfiltered /credentials view; other items keep their data order.
 const LEADING_CATEGORY = "Hackathons & Competitions";
 
@@ -14,10 +21,10 @@ function leadWithRecognitions(items) {
   ];
 }
 
-// One-line trophy sketch tucked behind recognition rows on /credentials (decorative).
-function TrophySketch() {
+// One-line trophy sketch tucked behind recognition items on /credentials (decorative).
+function TrophySketch({ className = "credential-trophy" }) {
   return (
-    <svg className="credential-trophy" viewBox="0 0 120 120" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
+    <svg className={className} viewBox="0 0 120 120" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
       <path d="M2 110C16 104 28 116 44 112C60 109 78 115 92 111C98 110 102 104 98 102C94 100 92 106 86 108C84 108.5 82 108 80 108L43 108C42 105 42 101 44 98L55 98C56 92 53 86 55 81C57 78 57 75 56 71C46 66 37 52 36 31C38 22 82 22 84 30C82 37 38 37 36 31C27 23 13 26 14 38C15 50 26 58 40 60C43 60 44 56 41 55C38 54 37 58 40 60C45 64 50 66 57 71C60 72 62 72 64 71C74 66 83 54 84 32C93 23 107 26 106 38C105 50 94 58 80 60C77 60 76 56 79 55C82 54 83 58 80 60C75 64 70 66 64 72C63 76 63 78 65 81C67 86 64 92 65 98L79 98C81 101 81 105 80 108C88 110 100 105 108 106C112 107 115 104 118 102" />
     </svg>
   );
@@ -88,7 +95,12 @@ function CredentialRow({ credential, onOpenModal, onHighlight }) {
       <span className="credential-year">{credential.date}</span>
 
       <div className="credential-info">
-        <span className="credential-issuer eyebrow">{credential.issuer}</span>
+        <span className="credential-issuer eyebrow">
+          {credential.logo && (
+            <img src={credential.logo} alt="" aria-hidden="true" className="credential-mobile-logo" />
+          )}
+          <span>{credential.issuer}</span>
+        </span>
         <h4 className="credential-title">{credential.title}</h4>
       </div>
 
@@ -136,9 +148,28 @@ function CredentialRowGroup({ items, onOpenModal }) {
   );
 }
 
+function renderCardTitle(title, isRecognition) {
+  if (!isRecognition) return title;
+  const parts = title.split(/(\d+(?:st|nd|rd|th)\s+Runner-Up)/i);
+  if (parts.length === 1) return title;
+  return parts.map((part, index) =>
+    index % 2 === 1 ? (
+      <span key={index} className="credential-placement-highlight">{part}</span>
+    ) : (
+      part
+    )
+  );
+}
+
 function CredentialCard({ credential, onOpenModal }) {
   return (
-    <CredentialTrigger credential={credential} onOpenModal={onOpenModal} className="credential-card">
+    <CredentialTrigger
+      credential={credential}
+      onOpenModal={onOpenModal}
+      className={credential.recognition ? "credential-card credential-card--recognition" : "credential-card"}
+    >
+      {credential.recognition && <TrophySketch className="credential-card-trophy" />}
+
       <div className="credential-card-top">
         {credential.logo ? (
           <img src={credential.logo} alt="" aria-hidden="true" className="credential-card-logo" />
@@ -149,7 +180,7 @@ function CredentialCard({ credential, onOpenModal }) {
       </div>
 
       <span className="credential-issuer eyebrow">{credential.issuer}</span>
-      <h2 className="credential-card-title">{credential.title}</h2>
+      <h2 className="credential-card-title">{renderCardTitle(credential.title, credential.recognition)}</h2>
 
       {hasView(credential) && (
         <span className="credential-card-view">
@@ -254,7 +285,10 @@ export default function CredentialsList({ items, limitPerCategory, variant = "ro
     };
     reset();
     window.addEventListener("resize", reset);
-    return () => window.removeEventListener("resize", reset);
+    return () => {
+      window.removeEventListener("resize", reset);
+      if (explorer) explorer.style.minHeight = "";
+    };
   }, [filter, view, variant]);
 
   useEffect(() => {
@@ -285,7 +319,11 @@ export default function CredentialsList({ items, limitPerCategory, variant = "ro
     const visible = filter === "all" ? leadWithRecognitions(items) : items.filter((c) => c.category === filter);
     const selected = visible.includes(previewCredential) ? previewCredential : visible[0];
     const chips = [{ value: "all", label: "All", count: items.length }].concat(
-      groups.map((g) => ({ value: g.category, label: g.category, count: g.items.length }))
+      groups.map((g) => ({
+        value: g.category,
+        label: SHORT_CATEGORY_LABELS[g.category] ?? g.category,
+        count: g.items.length,
+      }))
     );
 
     return (
@@ -322,6 +360,7 @@ export default function CredentialsList({ items, limitPerCategory, variant = "ro
 
         {variant === "explorer" && view === "list" ? (
           <div
+            key="explorer"
             ref={explorerRef}
             className="credentials-explorer"
             onMouseLeave={() => { setHighlight(null); highlightedRowRef.current = null; }}
@@ -367,7 +406,7 @@ export default function CredentialsList({ items, limitPerCategory, variant = "ro
             )}
           </div>
         ) : (
-        <div className="credentials-grid">
+        <div key="grid" className="credentials-grid">
           {visible.map((credential, i) => (
             <CredentialCard credential={credential} key={`${credential.title}-${i}`} onOpenModal={handleOpenModal} />
           ))}

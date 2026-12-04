@@ -50,7 +50,7 @@ export default function Navbar() {
       }, 100);
     };
 
-    window.addEventListener("scroll", throttledScroll);
+    window.addEventListener("scroll", throttledScroll, { passive: true });
     handleScroll();
     return () => {
       window.removeEventListener("scroll", throttledScroll);
@@ -62,6 +62,9 @@ export default function Navbar() {
     if (!isOpen) return;
 
     const mainEl = document.querySelector("main");
+    const root = document.documentElement;
+    const previousOverflow = root.style.overflow;
+    root.style.overflow = "hidden";
     mainEl?.setAttribute("inert", "");
     firstMobileLinkRef.current?.focus();
 
@@ -88,11 +91,12 @@ export default function Navbar() {
     const handleResize = () => { if (window.innerWidth >= 720) setIsOpen(false); };
     window.addEventListener("resize", handleResize);
     document.addEventListener("keydown", handleKeyDown);
-    document.addEventListener("mousedown", handleClickOutside);
+    document.addEventListener("pointerdown", handleClickOutside);
     return () => {
       window.removeEventListener("resize", handleResize);
       document.removeEventListener("keydown", handleKeyDown);
-      document.removeEventListener("mousedown", handleClickOutside);
+      document.removeEventListener("pointerdown", handleClickOutside);
+      root.style.overflow = previousOverflow;
       mainEl?.removeAttribute("inert");
     };
   }, [isOpen]);
@@ -121,12 +125,13 @@ export default function Navbar() {
     <header className="topbar" ref={topbarRef}>
       <a href="#main-content" className="skip-link">Skip to content</a>
       <div className="topbar-inner">
-        <nav className="topbar-index">
+        <nav className="topbar-index" aria-label="Primary">
           {navItems.map((item) => (
             <a
               key={item.id}
               href={`#${item.id}`}
               onClick={(e) => handleNavClick(e, item.id)}
+              aria-current={activeSection === item.id ? "location" : undefined}
               className={activeSection === item.id ? "active" : ""}
             >
               {item.label}
@@ -157,13 +162,14 @@ export default function Navbar() {
 
       {isOpen && (
         <div className="mobile-panel">
-          <nav className="mobile-panel-index">
+          <nav className="mobile-panel-index" aria-label="Primary">
             {navItems.map((item, index) => (
               <a
                 key={item.id}
                 ref={index === 0 ? firstMobileLinkRef : undefined}
                 href={`#${item.id}`}
                 onClick={(e) => handleNavClick(e, item.id)}
+                aria-current={activeSection === item.id ? "location" : undefined}
                 className={activeSection === item.id ? "active" : ""}
               >
                 {item.label}
