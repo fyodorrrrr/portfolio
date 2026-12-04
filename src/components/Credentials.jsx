@@ -26,7 +26,10 @@ export default function Credentials() {
         {hasMore && (
           <div className="credentials-more-wrap">
             <CurtainLink href="/credentials" className="credentials-more">
-              View all credentials <span className="credentials-more-arrow" aria-hidden="true">→</span>
+              <span>View all credentials</span>
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+                <path d="M3 8h10M8 3l5 5-5 5" />
+              </svg>
             </CurtainLink>
           </div>
         )}

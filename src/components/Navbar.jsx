@@ -145,12 +145,14 @@ export default function Navbar() {
 
         <button
           ref={toggleRef}
+          type="button"
           onClick={() => setIsOpen(!isOpen)}
           className="mobile-toggle"
           aria-label="Toggle menu"
           aria-expanded={isOpen}
+          aria-controls="mobile-nav-panel"
         >
-          <svg className="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <svg className="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
             {isOpen ? (
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
             ) : (
@@ -161,7 +163,7 @@ export default function Navbar() {
       </div>
 
       {isOpen && (
-        <div className="mobile-panel">
+        <div id="mobile-nav-panel" className="mobile-panel">
           <nav className="mobile-panel-index" aria-label="Primary">
             {navItems.map((item, index) => (
               <a

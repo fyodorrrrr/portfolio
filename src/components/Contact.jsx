@@ -147,7 +147,12 @@ export default function Contact() {
             {errors.message && <p id="contact-message-error" className="form-error">{errors.message}</p>}
           </div>
 
-          <button type="submit" className="form-submit contact-submit" disabled={status === "sending"}>
+          <button
+            type="submit"
+            className="form-submit contact-submit"
+            disabled={status === "sending"}
+            aria-busy={status === "sending"}
+          >
             <span>{status === "sending" ? "Sending…" : "Send note"}</span>
             <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
               <path d="M3 10h14M11 4l6 6-6 6" />

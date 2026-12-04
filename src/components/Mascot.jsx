@@ -31,13 +31,9 @@ export default function Mascot() {
       type="button"
       className="masthead-mascot"
       data-hopping={hopping || undefined}
-      aria-label={hopping ? "Put mascot back to sleep" : "Make mascot hop"}
+      aria-label="Mascot hop"
       aria-pressed={hopping}
-      onClick={(event) => {
-        if (event.detail === 0 || window.matchMedia("(hover: none), (pointer: coarse)").matches) {
-          setHopping((value) => !value);
-        }
-      }}
+      onClick={() => setHopping((value) => !value)}
       onBlur={() => setHopping(false)}
     />
   );

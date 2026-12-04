@@ -261,13 +261,14 @@ Square by default (buttons, chips, inputs, section containers are 0px). Radius i
 - **Hairline radius** (4px): the certificate image inside the credential dialog only.
 
 ### Named Rules
-**The Reserved-Radius Rule.** Contact form fields and Send note use the shared 8px `--radius-control` treatment. Other new components that are not image containers, floating objects, or round controls default to 0px radius. Don't invent an in-between radius as a default.
+**The Reserved-Radius Rule.** Contact form fields and `Send note` share the 8px `--radius-control` treatment. Other new components that are not image containers, floating objects, or round controls default to 0px radius. Don't invent an in-between radius as a default.
 
 ## Components
 
 ### Buttons
-- **Ghost / link CTA:** tracked uppercase text with a bottom hairline and a trailing arrow. Hover widens the text-to-arrow gap (and may shift to the accent color); no fill change.
-- **Primary / solid** (contact submit): Near-Black Ink fill, Warm Paper text, 0px radius. The contact action uses a sentence-case 1rem label, a separate SVG arrow, and a minimum 48px height. Hover moves only the arrow, skipped under reduced motion; disabled is 0.6 opacity.
+- **Primary / solid** (contact submit): Near-Black Ink fill, Warm Paper text, `8px` `--radius-control` radius, sentence-case `1rem` label, separate SVG arrow, and a minimum 48px height. Hover/focus moves only the arrow (skipped under reduced motion); disabled is 0.6 opacity.
+- **Secondary / editorial link CTA** (section archive CTAs — `View all projects`, `View all credentials`): frameless, `0px` radius, sentence-case `1.05rem` Helixa `450` in Near-Black Ink (`--ink`), `1.5px solid var(--ink)` bottom rule, trailing SVG arrow, and a minimum 44px height. Hover and focus shift text, rule, and arrow to Pine Ink (`--accent`) and nudge the arrow `0.25rem` (no fill change; motion skipped under reduced motion).
+- **Ghost / link CTA** (inline and case-study actions): tracked uppercase text with a bottom hairline and a trailing arrow. Hover widens the text-to-arrow gap or shifts to the accent color; no fill change.
 
 ### Section intro
 Gray note (left) + large light heading (right) with an optional tinted second line (`SectionIntro`). Notes are `clamp(1.25rem, 2.1vw, 1.9rem)`, weight 450.

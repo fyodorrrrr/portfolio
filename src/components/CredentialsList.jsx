@@ -94,15 +94,15 @@ function CredentialRow({ credential, onOpenModal, onHighlight }) {
 
       <span className="credential-year">{credential.date}</span>
 
-      <div className="credential-info">
+      <span className="credential-info">
         <span className="credential-issuer eyebrow">
           {credential.logo && (
             <img src={credential.logo} alt="" aria-hidden="true" className="credential-mobile-logo" />
           )}
           <span>{credential.issuer}</span>
         </span>
-        <h4 className="credential-title">{credential.title}</h4>
-      </div>
+        <span className="credential-title">{credential.title}</span>
+      </span>
 
       {hasView(credential) && (
         <span className="credential-view">

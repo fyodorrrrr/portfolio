@@ -185,7 +185,6 @@ export default function Projects() {
             <div className="projects-more-wrap projects-more-wrap--desktop">
               <CurtainLink href="/projects" className="projects-more">
                 <span>View all projects</span>
-                <span className="projects-more-count">{projects.length}</span>
                 <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
                   <path d="M3 8h10M8 3l5 5-5 5" />
                 </svg>
@@ -203,7 +202,6 @@ export default function Projects() {
             <div className="projects-more-wrap projects-more-wrap--mobile">
               <CurtainLink href="/projects" className="projects-more">
                 <span>View all projects</span>
-                <span className="projects-more-count">{projects.length}</span>
                 <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
                   <path d="M3 8h10M8 3l5 5-5 5" />
                 </svg>
