@@ -17,7 +17,7 @@ export function ProjectCard({
   frameless = false,
 }) {
   const videoRef = useRef(null);
-  const [playing, setPlaying] = useState(autoplayVideo);
+  const [playing, setPlaying] = useState(false);
   const hasVideo = Boolean(project.video);
 
   useEffect(() => {
@@ -93,8 +93,9 @@ export function ProjectCard({
           loop
           playsInline
           preload={autoplayVideo ? "auto" : "metadata"}
+          onPlaying={() => setPlaying(true)}
           aria-hidden="true"
-          className={playing || autoplayVideo ? "project-shot-video is-playing" : "project-shot-video"}
+          className={playing ? "project-shot-video is-playing" : "project-shot-video"}
         />
       )}
     </div>
