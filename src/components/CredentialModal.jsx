@@ -30,6 +30,7 @@ export default function CredentialModal({ credential, onClose, triggerRef }) {
 
   const hasVerify = credential.verifyUrl && credential.verifyUrl !== "#";
   const hasFeature = credential.feature?.href && credential.feature.href !== "#";
+  const hasActions = Boolean(hasVerify || hasFeature || credential.related);
 
   return (
     <dialog
@@ -68,36 +69,22 @@ export default function CredentialModal({ credential, onClose, triggerRef }) {
         )}
 
         <div className="credential-modal-body">
-          <h3 id="credential-modal-title">{credential.title}</h3>
+          <h2 id="credential-modal-title">{credential.title}</h2>
           {credential.description && <p className="credential-modal-desc">{credential.description}</p>}
 
-          {/* Skills and actions, grouped below the description. */}
-          <div className="credential-modal-foot">
           {credential.skills?.length > 0 && (
-            <>
+            <div className="credential-modal-foot">
               <p className="credential-modal-label" id="credential-modal-skills">Skills</p>
               <ul className="credential-modal-skills" aria-labelledby="credential-modal-skills">
                 {credential.skills.map((skill) => (
                   <li key={skill}>{skill}</li>
                 ))}
               </ul>
-            </>
+            </div>
           )}
 
-          {(hasVerify || hasFeature || credential.related) && (
+          {hasActions && (
             <div className="credential-modal-actions">
-              {hasVerify && (
-                <a href={credential.verifyUrl} target="_blank" rel="noreferrer" className="credential-modal-verify">
-                  Verify <span aria-hidden="true">↗</span>
-                  <span className="sr-only"> {credential.title} (opens in a new tab)</span>
-                </a>
-              )}
-              {hasFeature && (
-                <a href={credential.feature.href} target="_blank" rel="noreferrer" className="credential-modal-verify">
-                  {credential.feature.label} <span aria-hidden="true">↗</span>
-                  <span className="sr-only"> (opens in a new tab)</span>
-                </a>
-              )}
               {credential.related && (
                 <CurtainLink
                   href={credential.related.href}
@@ -108,12 +95,29 @@ export default function CredentialModal({ credential, onClose, triggerRef }) {
                     }
                   }}
                 >
-                  {credential.related.label} →
+                  <span className="credential-action-label">
+                    {credential.related.label} <span className="credential-modal-arrow" aria-hidden="true">→</span>
+                  </span>
                 </CurtainLink>
+              )}
+              {hasVerify && (
+                <a href={credential.verifyUrl} target="_blank" rel="noreferrer" className="credential-modal-verify">
+                  <span className="credential-action-label">
+                    Verify <span className="credential-modal-arrow" aria-hidden="true">↗</span>
+                  </span>
+                  <span className="sr-only"> {credential.title} (opens in a new tab)</span>
+                </a>
+              )}
+              {hasFeature && (
+                <a href={credential.feature.href} target="_blank" rel="noreferrer" className="credential-modal-verify">
+                  <span className="credential-action-label">
+                    {credential.feature.label} <span className="credential-modal-arrow" aria-hidden="true">↗</span>
+                  </span>
+                  <span className="sr-only"> (opens in a new tab)</span>
+                </a>
               )}
             </div>
           )}
-          </div>
         </div>
       </div>
     </dialog>

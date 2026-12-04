@@ -61,6 +61,9 @@
   --field-border: #858580;
   --radius-control: 8px;
   --surface-muted: #e4e4e0;
+  --modal-backdrop: rgba(23, 23, 23, .6);
+  --plate-tint: rgba(23, 23, 23, .05);
+  --plate-shadow: rgba(23, 23, 23, .14);
   /* Pine Tint wash behind award-placement credential rows (see DESIGN.md). */
   --recognition-tint: rgba(63, 122, 93, .09);
   --recognition-tint-strong: rgba(63, 122, 93, .15);
@@ -673,14 +676,15 @@ button.masthead-activity { font: inherit; cursor: pointer; }
   inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
+  background: var(--paper-deep);
   opacity: 0;
   pointer-events: none;
   transition: opacity .25s ease;
 }
 .project-shot-video.is-playing { opacity: 1; }
 .screens-video-wrap { position: relative; width: 100%; height: 100%; }
-.screens-video { display: block; width: 100%; height: 100%; object-fit: cover; cursor: pointer; }
+.screens-video { display: block; width: 100%; height: 100%; object-fit: contain; background: var(--paper-deep); cursor: pointer; }
 .screens-video-toggle {
   position: absolute;
   right: .9rem;
@@ -786,7 +790,7 @@ button.masthead-activity { font: inherit; cursor: pointer; }
 .project-shot--plain {
   border-radius: 12px;
   border: 1px solid var(--line);
-  background: var(--surface);
+  background: var(--paper-deep);
   box-shadow: none;
   transition: transform .35s ease, border-color .25s ease;
 }
@@ -1278,7 +1282,7 @@ button.credential-card:focus-visible .credential-card-arrow { transform: transla
   overflow: visible;
 }
 .credential-dialog::backdrop {
-  background: rgba(23, 23, 23, .6);
+  background: var(--modal-backdrop);
   animation: credential-fade .2s ease both;
 }
 .credential-modal {
@@ -1331,8 +1335,9 @@ button.credential-card:focus-visible .credential-card-arrow { transform: transla
   display: flex;
   align-items: center;
   justify-content: center;
+  min-height: 16rem;
   padding: clamp(.75rem, 2vw, 1.25rem);
-  background: rgba(23, 23, 23, .05);
+  background: var(--plate-tint);
   border-radius: 10px;
 }
 .credential-modal-plate img {
@@ -1342,21 +1347,25 @@ button.credential-card:focus-visible .credential-card-arrow { transform: transla
   width: auto;
   height: auto;
   border-radius: 4px;
-  box-shadow: 0 6px 24px rgba(23, 23, 23, .14);
+  box-shadow: 0 6px 24px var(--plate-shadow);
 }
 .credential-modal-plate { cursor: zoom-in; }
 .credential-modal-plate:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 
-/* Minimal details: title, one-sentence summary, skills, Verify. Issuer and year live on the row and the certificate. */
-/* Wide screens: details read top-down beside a certificate sized to roughly the same height. */
-.credential-modal:not(.credential-modal--compact) { align-items: start; }
+/* Minimal details: title, one-sentence summary, skills, actions. Issuer and year live on the row and the certificate. */
+/* Wide screens: details sit vertically centered beside the certificate plate. */
+.credential-modal:not(.credential-modal--compact) { align-items: center; }
 .credential-modal-foot { padding-top: 1.25rem; }
 .credential-modal-foot > .credential-modal-label:first-child { margin-top: 0; }
-/* Top padding keeps the title clear of the close button beside it. */
-.credential-modal-body { display: flex; flex-direction: column; min-width: 0; padding-top: 1.25rem; }
-@media (max-width: 860px) { .credential-modal-body { padding-top: 0; } }
+/* Right padding keeps long titles clear of the floating close button on desktop. */
+.credential-modal-body { display: flex; flex-direction: column; min-width: 0; padding-top: .5rem; padding-right: 3rem; }
+@media (max-width: 860px) {
+  .credential-modal-plate { min-height: 12rem; }
+  .credential-modal-body { padding-top: 0; padding-right: 0; }
+  .credential-modal--compact .credential-modal-body { padding-right: 3rem; }
+}
 .credential-modal--compact .credential-modal-body { padding-right: 3rem; padding-bottom: 0; }
-.credential-modal-body h3 { margin: 0; font-size: clamp(1.5rem, 2.2vw, 1.9rem); font-weight: 400; letter-spacing: -.02em; line-height: 1.15; }
+.credential-modal-body h2 { margin: 0; font-size: clamp(1.5rem, 2.2vw, 1.9rem); font-weight: 400; letter-spacing: -.02em; line-height: 1.15; }
 .credential-modal-desc { margin: .9rem 0 0; line-height: 1.6; color: var(--ink-soft); font-size: .95rem; }
 .credential-modal-label { margin: 1.25rem 0 .45rem; font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-soft); }
 .credential-modal-skills { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .35rem; }
@@ -1364,31 +1373,49 @@ button.credential-card:focus-visible .credential-card-arrow { transform: transla
 
 .credential-dialog--compact { width: min(36rem, calc(100% - 3rem)); }
 .credential-modal--compact { grid-template-columns: minmax(0, 1fr); max-width: 36rem; }
-.credential-modal-actions { margin-top: 1rem; display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 1.5rem; }
-.credential-modal-related {
-  font-size: .8rem;
-  letter-spacing: .06em;
-  text-transform: uppercase;
-  color: var(--ink);
-  text-decoration: none;
-  border-bottom: 1px solid var(--ink);
-  padding-bottom: .15rem;
-  transition: color .2s ease, border-color .2s ease;
+.credential-modal-actions {
+  margin-top: 1.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .25rem 1.5rem;
 }
-.credential-modal-related:hover { color: var(--accent); border-color: var(--accent); }
+.credential-modal-related,
 .credential-modal-verify {
   display: inline-flex;
   align-items: center;
-  gap: .4rem;
   min-height: 44px;
-  font-size: .95rem;
-  color: var(--accent);
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: .25em;
+  font-size: .9rem;
+  font-weight: 450;
+  line-height: 1.2;
+  text-decoration: none;
+  transition: color .2s ease;
 }
-.credential-modal-verify:hover { text-decoration-thickness: 2px; }
+.credential-action-label {
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
+  padding-bottom: .18rem;
+  border-bottom: 1px solid var(--line-strong);
+  transition: border-color .2s ease;
+}
+.credential-modal-related { color: var(--ink); }
+.credential-modal-related .credential-action-label { border-bottom-color: var(--ink); }
+.credential-modal-verify { color: var(--ink-soft); }
+.credential-modal-related:hover,
+.credential-modal-verify:hover { color: var(--accent); }
+.credential-modal-related:hover .credential-action-label,
+.credential-modal-verify:hover .credential-action-label { border-bottom-color: var(--accent); }
+.credential-modal-related:focus-visible,
 .credential-modal-verify:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.credential-modal-arrow { display: inline-block; transition: transform .2s ease; }
+.credential-modal-related:hover .credential-modal-arrow { transform: translateX(3px); }
+.credential-modal-verify:hover .credential-modal-arrow { transform: translate(2px, -2px); }
+@media (prefers-reduced-motion: reduce) {
+  .credential-modal-arrow { transition: none; }
+  .credential-modal-related:hover .credential-modal-arrow,
+  .credential-modal-verify:hover .credential-modal-arrow { transform: none; }
+}
 
 /* ---------- contact ---------- */
 .about-layout,
@@ -1648,7 +1675,7 @@ a.credential-row::before, button.credential-row::before { border-radius: inherit
 .credential-detail-image img { display:block; width:100%; height:auto; max-height:320px; object-fit:contain; }
 .credential-detail-image--icon { padding:2rem; }
 .credential-detail-image--icon img { height:100px; }
-.credential-detail-verify { display:inline-flex; align-items:center; gap:.5rem; min-height:44px; margin-top:1.5rem; color:var(--accent); font-size:.82rem; text-decoration:underline; text-underline-offset:.25em; }
+.credential-detail-actions { margin-top: 1rem; display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 1.5rem; }
 .credential-detail-preview h2 { margin:0; font-size:1.3rem; font-weight:500; line-height:1.4; }
 .credential-detail-description { margin:1.5rem 0 0; font-size:1rem; line-height:1.65; }
 @media (max-width:900px) { .credentials-explorer { grid-template-columns:minmax(0,1fr); } .credential-detail-preview { display:none; } .credential-explorer-row { padding:1.25rem 1rem; } }

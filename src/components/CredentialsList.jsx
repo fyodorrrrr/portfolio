@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import CredentialModal from "./CredentialModal";
+import CurtainLink from "./CurtainLink";
 
 // Recognitions lead the unfiltered /credentials view; other items keep their data order.
 const LEADING_CATEGORY = "Hackathons & Competitions";
@@ -173,17 +174,32 @@ function CredentialDetailPreview({ credential, ref }) {
       )}
       <h2>{credential.title}</h2>
       {credential.description && <p className="credential-detail-description">{credential.description}</p>}
-      {credential.verifyUrl && (
-        <a className="credential-detail-verify" href={credential.verifyUrl} target="_blank" rel="noreferrer">
-          Verify credential <span aria-hidden="true">↗</span>
-          <span className="sr-only"> (opens in a new tab)</span>
-        </a>
-      )}
-      {credential.feature?.href && (
-        <a className="credential-detail-verify" href={credential.feature.href} target="_blank" rel="noreferrer">
-          {credential.feature.label} <span aria-hidden="true">↗</span>
-          <span className="sr-only"> (opens in a new tab)</span>
-        </a>
+      {(credential.related || credential.verifyUrl || credential.feature?.href) && (
+        <div className="credential-detail-actions">
+          {credential.related && (
+            <CurtainLink className="credential-modal-related" href={credential.related.href}>
+              <span className="credential-action-label">
+                {credential.related.label} <span className="credential-modal-arrow" aria-hidden="true">→</span>
+              </span>
+            </CurtainLink>
+          )}
+          {credential.verifyUrl && (
+            <a className="credential-modal-verify" href={credential.verifyUrl} target="_blank" rel="noreferrer">
+              <span className="credential-action-label">
+                Verify credential <span className="credential-modal-arrow" aria-hidden="true">↗</span>
+              </span>
+              <span className="sr-only"> (opens in a new tab)</span>
+            </a>
+          )}
+          {credential.feature?.href && (
+            <a className="credential-modal-verify" href={credential.feature.href} target="_blank" rel="noreferrer">
+              <span className="credential-action-label">
+                {credential.feature.label} <span className="credential-modal-arrow" aria-hidden="true">↗</span>
+              </span>
+              <span className="sr-only"> (opens in a new tab)</span>
+            </a>
+          )}
+        </div>
       )}
     </aside>
   );

@@ -124,8 +124,8 @@ export const projects = [
       src: "/assets/works/citer/demo.mp4",
       poster: "/assets/works/citer/citation-drawer.png",
       alt: "Citer walkthrough demo showing dashboard analytics, Quick Ask, and citation-backed investigations",
-      width: 2940,
-      height: 1614,
+      width: 1280,
+      height: 720,
     },
     {
       src: "/assets/works/citer/citation-drawer.png",
