@@ -92,7 +92,7 @@ export function ProjectCard({
           muted
           loop
           playsInline
-          preload="none"
+          preload={autoplayVideo ? "auto" : "metadata"}
           aria-hidden="true"
           className={playing || autoplayVideo ? "project-shot-video is-playing" : "project-shot-video"}
         />
