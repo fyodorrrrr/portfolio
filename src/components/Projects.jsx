@@ -74,13 +74,13 @@ export default function Projects() {
             <ol>
               {projects.map((project) => (
                 <li key={project.slug}>
-                  <CurtainLink
-                    href={`/projects/${project.slug}`}
+                  <a
+                    href={`#${cardId(project.slug)}`}
                     aria-current={activeSlug === project.slug ? "true" : undefined}
                     className={activeSlug === project.slug ? "active" : undefined}
                   >
                     {project.shortTitle ?? project.title}
-                  </CurtainLink>
+                  </a>
                 </li>
               ))}
             </ol>
