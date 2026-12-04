@@ -116,7 +116,17 @@ export const projects = [
     height: 1614,
   },
 
+  video: "/assets/works/citer/demo.mp4",
+
   gallery: [
+    {
+      type: "video",
+      src: "/assets/works/citer/demo.mp4",
+      poster: "/assets/works/citer/citation-drawer.png",
+      alt: "Citer walkthrough demo showing dashboard analytics, Quick Ask, and citation-backed investigations",
+      width: 2940,
+      height: 1614,
+    },
     {
       src: "/assets/works/citer/citation-drawer.png",
       alt: "Citer investigation report with side-by-side supporting evidence drawer displaying verbatim customer quotes for a selected claim",

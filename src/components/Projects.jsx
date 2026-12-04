@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import CurtainLink from "./CurtainLink";
 import SectionIntro from "./SectionIntro";
@@ -8,7 +9,97 @@ import { projects } from "@/data/projects";
 
 const cardId = (slug) => `project-${slug}`;
 
-export function ProjectCard({ project, sizes = "(max-width: 900px) 92vw, 62vw", includeId = true }) {
+export function ProjectCard({
+  project,
+  sizes = "(max-width: 900px) 92vw, 62vw",
+  includeId = true,
+  autoplayVideo = false,
+  frameless = false,
+}) {
+  const videoRef = useRef(null);
+  const [playing, setPlaying] = useState(autoplayVideo);
+  const hasVideo = Boolean(project.video);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video || !hasVideo || !autoplayVideo) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (navigator.connection?.saveData) return;
+
+    if (!("IntersectionObserver" in window)) {
+      video.play().catch(() => {});
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          video.play().catch(() => {});
+        } else {
+          video.pause();
+        }
+      },
+      { threshold: 0.25 }
+    );
+    observer.observe(video);
+    return () => {
+      observer.disconnect();
+      video.pause();
+    };
+  }, [hasVideo, autoplayVideo]);
+
+  const handleEnter = () => {
+    const video = videoRef.current;
+    if (!video || autoplayVideo || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    video.currentTime = 0;
+    const playPromise = video.play();
+    if (playPromise) {
+      playPromise.then(() => setPlaying(true)).catch(() => {});
+    } else {
+      setPlaying(true);
+    }
+  };
+
+  const handleLeave = () => {
+    const video = videoRef.current;
+    if (autoplayVideo) return;
+    setPlaying(false);
+    if (video) {
+      video.pause();
+      video.currentTime = 0;
+    }
+  };
+
+  const shot = (
+    <div className={frameless ? "project-shot project-shot--plain" : "project-shot"}>
+      {project.thumbnail ? (
+        <Image
+          src={project.thumbnail.src}
+          alt={project.title}
+          width={project.thumbnail.width}
+          height={project.thumbnail.height}
+          sizes={sizes}
+          quality={95}
+        />
+      ) : (
+        <div className="plate-placeholder mono">{project.title}</div>
+      )}
+      {hasVideo && (
+        <video
+          ref={videoRef}
+          src={project.video}
+          poster={project.thumbnail?.src}
+          muted
+          loop
+          playsInline
+          preload={autoplayVideo ? "metadata" : "none"}
+          aria-hidden="true"
+          className={playing || autoplayVideo ? "project-shot-video is-playing" : "project-shot-video"}
+        />
+      )}
+    </div>
+  );
+
   return (
     <CurtainLink
       href={`/projects/${project.slug}`}
@@ -16,29 +107,21 @@ export function ProjectCard({ project, sizes = "(max-width: 900px) 92vw, 62vw", 
       data-spy={includeId ? project.slug : undefined}
       className="project-card"
       aria-label={`View ${project.title} project details`}
+      onMouseEnter={hasVideo && !autoplayVideo ? handleEnter : undefined}
+      onMouseLeave={hasVideo && !autoplayVideo ? handleLeave : undefined}
     >
-      <div className="project-stage">
-        <div className="project-stage-tags">
-          {project.tech.slice(0, 3).map((tech) => (
-            <span key={tech}>{tech}</span>
-          ))}
+      {frameless ? (
+        shot
+      ) : (
+        <div className="project-stage">
+          <div className="project-stage-tags">
+            {project.tech.slice(0, 3).map((tech) => (
+              <span key={tech}>{tech}</span>
+            ))}
+          </div>
+          {shot}
         </div>
-
-        <div className="project-shot">
-          {project.thumbnail ? (
-            <Image
-              src={project.thumbnail.src}
-              alt={project.title}
-              width={project.thumbnail.width}
-              height={project.thumbnail.height}
-              sizes={sizes}
-              quality={95}
-            />
-          ) : (
-            <div className="plate-placeholder mono">{project.title}</div>
-          )}
-        </div>
-      </div>
+      )}
 
       <div className="project-caption">
         <div className="project-caption-top">

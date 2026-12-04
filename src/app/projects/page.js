@@ -1,5 +1,5 @@
 import CurtainLink from "@/components/CurtainLink";
-import { ProjectCard } from "@/components/Projects";
+import ProjectsArchive from "@/components/ProjectsArchive";
 import { projects } from "@/data/projects";
 
 export const metadata = { title: "Projects" };
@@ -18,16 +18,7 @@ export default function ProjectsPage() {
           <p className="project-detail-desc">All the software, AI, and data projects I&apos;ve built.</p>
         </div>
 
-        <div className="projects-archive-grid">
-          {projects.map((project) => (
-            <ProjectCard
-              project={project}
-              key={project.slug}
-              includeId={false}
-              sizes="(max-width: 780px) 92vw, 44vw"
-            />
-          ))}
-        </div>
+        <ProjectsArchive items={projects} />
       </main>
     </div>
   );
