@@ -57,6 +57,10 @@ export const credentials = [
     result: "2nd Runner-Up — Regional",
     // Award placement: the row gets the green recognition highlight.
     recognition: true,
+    feature: {
+      label: "Read university feature",
+      href: "https://lspu.edu.ph/news/everforge-earns-spot-in-regional-ai-hackathon",
+    },
     related: { label: "See the AgriWise project", href: "/projects/agriwise" },
   },
   {
@@ -75,6 +79,10 @@ export const credentials = [
     skills: ["TypeScript", "React Native", "Cloudflare Workers", "PostgreSQL", "Demand Response"],
     result: "1st Runner-Up (2nd Place)",
     recognition: true,
+    feature: {
+      label: "Read university feature",
+      href: "https://lspu.edu.ph/news/lspuscc-codebearers-secures-finish-in-meralco-hackathon",
+    },
   },
   {
     category: "Certifications & Training",

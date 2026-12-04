@@ -29,6 +29,7 @@ export default function CredentialModal({ credential, onClose, triggerRef }) {
   };
 
   const hasVerify = credential.verifyUrl && credential.verifyUrl !== "#";
+  const hasFeature = credential.feature?.href && credential.feature.href !== "#";
 
   return (
     <dialog
@@ -83,12 +84,18 @@ export default function CredentialModal({ credential, onClose, triggerRef }) {
             </>
           )}
 
-          {(hasVerify || credential.related) && (
+          {(hasVerify || hasFeature || credential.related) && (
             <div className="credential-modal-actions">
               {hasVerify && (
                 <a href={credential.verifyUrl} target="_blank" rel="noreferrer" className="credential-modal-verify">
                   Verify <span aria-hidden="true">↗</span>
                   <span className="sr-only"> {credential.title} (opens in a new tab)</span>
+                </a>
+              )}
+              {hasFeature && (
+                <a href={credential.feature.href} target="_blank" rel="noreferrer" className="credential-modal-verify">
+                  {credential.feature.label} <span aria-hidden="true">↗</span>
+                  <span className="sr-only"> (opens in a new tab)</span>
                 </a>
               )}
               {credential.related && (

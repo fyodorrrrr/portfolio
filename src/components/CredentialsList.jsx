@@ -179,6 +179,12 @@ function CredentialDetailPreview({ credential, ref }) {
           <span className="sr-only"> (opens in a new tab)</span>
         </a>
       )}
+      {credential.feature?.href && (
+        <a className="credential-detail-verify" href={credential.feature.href} target="_blank" rel="noreferrer">
+          {credential.feature.label} <span aria-hidden="true">↗</span>
+          <span className="sr-only"> (opens in a new tab)</span>
+        </a>
+      )}
     </aside>
   );
 }
