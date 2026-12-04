@@ -773,14 +773,6 @@ button.masthead-activity { font: inherit; cursor: pointer; }
   margin: 2.5rem auto 0;
   padding-bottom: 5rem;
 }
-.projects-archive-toolbar {
-  display: flex;
-  justify-content: flex-end;
-  margin-bottom: 2rem;
-}
-.projects-archive-split { max-width: none; }
-.projects-archive-split .pin-col { top: 2.5rem; min-height: 0; }
-.projects-archive-split .project-card { scroll-margin-top: 2.5rem; }
 
 .projects-archive-grid {
   display: grid;
@@ -805,9 +797,6 @@ button.masthead-activity { font: inherit; cursor: pointer; }
   align-items: center;
 }
 .projects-archive-grid .project-shot--plain .project-shot-video { object-fit: contain; }
-@media (max-width: 900px) {
-  .projects-archive-toolbar { display: none; }
-}
 @media (max-width: 780px) {
   .projects-archive-grid { grid-template-columns: minmax(0, 1fr); }
   .projects-archive-grid .project-shot--plain { aspect-ratio: auto; }
