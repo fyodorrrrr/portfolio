@@ -8,12 +8,12 @@ import { projects } from "@/data/projects";
 
 const cardId = (slug) => `project-${slug}`;
 
-function ProjectCard({ project }) {
+export function ProjectCard({ project, sizes = "(max-width: 900px) 92vw, 62vw", includeId = true }) {
   return (
     <CurtainLink
       href={`/projects/${project.slug}`}
-      id={cardId(project.slug)}
-      data-spy={project.slug}
+      id={includeId ? cardId(project.slug) : undefined}
+      data-spy={includeId ? project.slug : undefined}
       className="project-card"
       aria-label={`View ${project.title} project details`}
     >
@@ -31,7 +31,7 @@ function ProjectCard({ project }) {
               alt={project.title}
               width={project.thumbnail.width}
               height={project.thumbnail.height}
-              sizes="(max-width: 900px) 92vw, 62vw"
+              sizes={sizes}
               quality={95}
             />
           ) : (
@@ -57,7 +57,9 @@ function ProjectCard({ project }) {
 }
 
 export default function Projects() {
-  const [activeSlug] = useScrollSpy(".project-card", projects[0].slug);
+  const featured = projects.filter((project) => project.featured);
+  const hasMore = featured.length < projects.length;
+  const [activeSlug] = useScrollSpy(".project-card", featured[0]?.slug ?? "");
 
   return (
     <section id="projects" className="entry projects-entry" data-reveal>
@@ -72,7 +74,7 @@ export default function Projects() {
         <div className="pin-col">
           <nav aria-label="Selected work" className="pin-index">
             <ol>
-              {projects.map((project) => (
+              {featured.map((project) => (
                 <li key={project.slug}>
                   <a
                     href={`#${cardId(project.slug)}`}
@@ -85,12 +87,34 @@ export default function Projects() {
               ))}
             </ol>
           </nav>
+
+          {hasMore && (
+            <div className="projects-more-wrap projects-more-wrap--desktop">
+              <CurtainLink href="/projects" className="projects-more">
+                View all projects
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+                  <path d="M3 8h10M8 3l5 5-5 5" />
+                </svg>
+              </CurtainLink>
+            </div>
+          )}
         </div>
 
         <div className="projects-cards">
-          {projects.map((project) => (
+          {featured.map((project) => (
             <ProjectCard project={project} key={project.slug} />
           ))}
+
+          {hasMore && (
+            <div className="projects-more-wrap projects-more-wrap--mobile">
+              <CurtainLink href="/projects" className="projects-more">
+                View all projects
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+                  <path d="M3 8h10M8 3l5 5-5 5" />
+                </svg>
+              </CurtainLink>
+            </div>
+          )}
         </div>
       </div>
     </section>

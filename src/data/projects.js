@@ -280,6 +280,59 @@ built: [
 
   github: "#",
   demo: "#",
+  featured: true,
+},
+
+{
+  slug: "haul-thrift-marketplace",
+  title: "Haul",
+  caption: "A cross-platform marketplace for preloved items.",
+  description:
+    "A cross-platform thrift marketplace that connects buyers and sellers through a single application, making it easier to discover secondhand items, manage listings, and complete purchases.",
+
+  role:
+    "Team project · Responsible for Flutter application architecture, Firebase integration, marketplace workflows, and access controls",
+
+  problem:
+    "Buyers and sellers have different needs in a secondhand marketplace. Buyers need an easy way to discover and purchase items, while sellers need tools to manage listings, inventory, and orders. The challenge was building a unified application that supports both experiences with consistent, secure data management.",
+
+  built: [
+    "Developed the cross-platform Flutter application with separate buyer and seller experiences, using Provider for state management and a modular structure for screens, models, and reusable widgets to keep the application maintainable as features expanded.",
+
+    "Integrated Firebase Authentication, Cloud Firestore, and Firebase Storage to support user accounts, product listings, orders, and images, keeping marketplace data persistent and accessible across sessions and devices.",
+
+    "Implemented role-based marketplace workflows and Firebase security rules to protect product management and order operations, ensuring users can only access or modify data they are authorized to manage.",
+  ],
+
+  outcome:
+    "Delivered a Flutter marketplace with Firebase-backed authentication, persistent product and order data, and integrated buyer and seller workflows across Android, iOS, and Web.",
+
+  tech: [
+    "Flutter",
+    "Dart",
+    "Firebase",
+    "Cloud Firestore",
+    "Firebase Storage",
+    "Provider",
+  ],
+
+  thumbnail: {
+    src: "/assets/thumbnails/haul-thrift-shop.png?v=brand-logos-padding",
+    width: 1672,
+    height: 941,
+  },
+
+  gallery: [
+    {
+      src: "/assets/thumbnails/haul-thrift-shop.png?v=brand-logos-padding",
+      alt: "Haul marketplace mockup showing product discovery, home feed, and login",
+      width: 1672,
+      height: 941,
+    },
+  ],
+
+  github: "https://github.com/fyodorrrrr/haul-app",
+  demo: "#",
   featured: false,
 }
 ];
