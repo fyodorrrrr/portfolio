@@ -41,8 +41,9 @@ export const projects = [
   ],
 
   thumbnail: {
-    ...thumbnail("agriwise"),
-    src: "/assets/thumbnails/agriwise.png?v=badge-free",
+    src: "/assets/works/agriwise/mapping.png?v=badge-free",
+    width: 1897,
+    height: 939,
   },
 
   gallery: [
@@ -69,8 +70,83 @@ export const projects = [
   github: "#",
   demo: "#",
   featured: true,
-}
-,
+},
+
+{
+  slug: "citer",
+  title: "Citer",
+  caption:
+    "Local-first customer feedback intelligence platform where every AI answer links directly back to real customer quotes.",
+  description:
+    "Citer turns scattered customer feedback from reviews, support tickets, surveys, and social posts into clear trend insights and citation-backed investigation briefs.",
+
+  role:
+    "Solo Project · Full-stack, Analytics, Hybrid Search, and AI Agent",
+
+  problem:
+    "Customer feedback is spread across reviews, support tickets, surveys, and social channels, making it difficult to identify emerging issues early. Most AI tools summarize feedback without showing where their conclusions come from, making it easy to overlook real trends or rely on unsupported claims.",
+
+  built: [
+    "Built a drag-and-drop CSV and JSON ingestion pipeline with automated sentiment analysis, topic grouping, and weekly trend alerts. Benchmarked a local sentiment model against an LLM and found comparable overall accuracy, keeping classification local to reduce latency and API costs.",
+
+    "Evaluated keyword search, vector search, hybrid search, and reranking across 60 test queries. Selected hybrid search with reranking because keyword search captured exact references such as app versions and login codes, while vector search captured paraphrased customer complaints.",
+
+    "Developed a multi-step LangGraph investigation agent in stages, progressing from basic RAG to a full verification loop. The agent queries real database statistics, refines its search when evidence is insufficient, separates observed patterns from possible explanations, and verifies every claim against cited quotes.",
+
+    "Designed an interactive dashboard and investigation interface featuring live agent progress steps, a side-by-side citation drawer for inspecting verbatim feedback, smooth navigation transitions, and a draggable ⌘K Quick Ask overlay for running follow-ups without leaving the dashboard.",
+  ],
+
+  outcome:
+    "Delivered a complete, local-first feedback intelligence platform evaluated against ~1,500 synthetic ground-truth records, reaching 0.885 NDCG@10 and 0.981 MRR@10 on hybrid search with reranking (+7.3% over vector search alone), +18.5 pts higher answer coverage over basic RAG, and 100% abstention on unanswerable queries.",
+
+  tech: [
+    "Next.js",
+    "TypeScript",
+    "Python",
+    "FastAPI",
+    "LangGraph",
+    "PostgreSQL",
+    "Qdrant",
+    "RAG",
+  ],
+
+  thumbnail: {
+    src: "/assets/works/citer/citation-drawer.png",
+    width: 2940,
+    height: 1614,
+  },
+
+  gallery: [
+    {
+      src: "/assets/works/citer/citation-drawer.png",
+      alt: "Citer investigation report with side-by-side supporting evidence drawer displaying verbatim customer quotes for a selected claim",
+      width: 2940,
+      height: 1614,
+    },
+    {
+      src: "/assets/works/citer/quick-ask.png",
+      alt: "Citer Command+K Quick Ask overlay showing a verified summary over the Feedback Overview dashboard and weekly volume chart",
+      width: 2940,
+      height: 1614,
+    },
+    {
+      src: "/assets/works/citer/investigate.png",
+      alt: "Citer completed multi-step investigation brief showing 12-step agent run, summary, and observed findings",
+      width: 2940,
+      height: 1612,
+    },
+    {
+      src: "/assets/works/citer/data-import.png",
+      alt: "Citer data import workspace showing 1,624 analyzed feedback records and the 3-step ingestion pipeline",
+      width: 2900,
+      height: 1560,
+    },
+  ],
+
+  github: "https://github.com/fyodorrrrr/voicely",
+  demo: "#",
+  featured: true,
+},
 
 {
   slug: "equiped",
@@ -104,7 +180,11 @@ export const projects = [
     "Prompt Engineering",
   ],
 
-  thumbnail: thumbnail("equiped_thumb_"),
+  thumbnail: {
+    src: "/assets/works/equipED/model-validation.png",
+    width: 1908,
+    height: 942,
+  },
 
   gallery: [
     {
@@ -143,6 +223,7 @@ export const projects = [
 {
   slug: "sbcc-management-system",
   title: "SBCC Management System",
+  shortTitle: "SBCC",
   caption:
     "Member management and community communication in one platform.",
 
@@ -176,7 +257,11 @@ built: [
     "pytest",
   ],
 
-  thumbnail: thumbnail("sbcc_thumb"),
+  thumbnail: {
+    src: "/assets/works/sbcc/sbcc.png",
+    width: 1918,
+    height: 866,
+  },
 
   gallery: [
     {
@@ -196,60 +281,5 @@ built: [
   github: "#",
   demo: "#",
   featured: false,
-}
-,
-
-{
-  slug: "haul-thrift-marketplace",
-  title: "Haul",
-  caption: "A cross-platform marketplace for preloved items.",
-  description:
-    "A cross-platform thrift marketplace that connects buyers and sellers through a single application, making it easier to discover secondhand items, manage listings, and complete purchases.",
-
-  role:
-    "Team project · Responsible for Flutter application architecture, Firebase integration, marketplace workflows, and access controls",
-
-  problem:
-    "Buyers and sellers have different needs in a secondhand marketplace. Buyers need an easy way to discover and purchase items, while sellers need tools to manage listings, inventory, and orders. The challenge was building a unified application that supports both experiences with consistent, secure data management.",
-
-  built: [
-    "Developed the cross-platform Flutter application with separate buyer and seller experiences, using Provider for state management and a modular structure for screens, models, and reusable widgets to keep the application maintainable as features expanded.",
-
-    "Integrated Firebase Authentication, Cloud Firestore, and Firebase Storage to support user accounts, product listings, orders, and images, keeping marketplace data persistent and accessible across sessions and devices.",
-
-    "Implemented role-based marketplace workflows and Firebase security rules to protect product management and order operations, ensuring users can only access or modify data they are authorized to manage."
-  ],
-
-  outcome:
-    "Delivered a Flutter marketplace with Firebase-backed authentication, persistent product and order data, and integrated buyer and seller workflows across Android, iOS, and Web.",
-
-  tech: [
-    "Flutter",
-    "Dart",
-    "Firebase",
-    "Cloud Firestore",
-    "Firebase Storage",
-    "Provider"
-  ],
-
-  thumbnail: {
-    ...thumbnail("haul-thrift-shop"),
-    src: "/assets/thumbnails/haul-thrift-shop.png?v=brand-logos-padding",
-    width: 1672,
-    height: 941,
-  },
-
-  gallery: [
-    {
-      src: "/assets/thumbnails/haul-thrift-shop.png?v=brand-logos-padding",
-      alt: "Haul marketplace mockup showing product discovery, home feed, and login",
-      width: 1672,
-      height: 941
-    }
-  ],
-
-  github: "https://github.com/fyodorrrrr/haul-app",
-  demo: "#",
-  featured: false
 }
 ];

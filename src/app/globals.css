@@ -653,14 +653,13 @@ button.masthead-activity { font: inherit; cursor: pointer; }
 .project-shot {
   position: relative;
   width: 100%;
-  aspect-ratio: 16 / 9;
   overflow: hidden;
   border-radius: 10px;
   background: var(--paper);
   box-shadow: 0 24px 50px -22px rgba(0, 0, 0, .65);
   transition: transform .35s ease;
 }
-.project-shot img { width: 100%; height: 100%; object-fit: cover; }
+.project-shot img { display: block; width: 100%; height: auto; }
 .project-card:hover .project-shot { transform: translateY(-4px); }
 
 .project-caption { margin-top: 1.2rem; }

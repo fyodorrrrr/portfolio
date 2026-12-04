@@ -79,7 +79,7 @@ export default function Projects() {
                     aria-current={activeSlug === project.slug ? "true" : undefined}
                     className={activeSlug === project.slug ? "active" : undefined}
                   >
-                    {project.title}
+                    {project.shortTitle ?? project.title}
                   </CurtainLink>
                 </li>
               ))}
