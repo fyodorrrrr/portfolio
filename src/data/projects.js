@@ -7,6 +7,7 @@ export const projects = [
 {
   slug: "agriwise",
   title: "AgriWise",
+  labels: ["GIS", "AI", "Decision Support"],
   caption:
     "GIS and AI-powered decision support for smarter agricultural planning. 2nd Runner-Up at DOST Hack4AProgress 2026.",
 
@@ -75,6 +76,7 @@ export const projects = [
 {
   slug: "citer",
   title: "Citer",
+  labels: ["AI Agent", "Feedback Analytics", "RAG"],
   caption:
     "Local-first customer feedback intelligence platform where every AI answer links directly back to real customer quotes.",
   description:
@@ -161,6 +163,7 @@ export const projects = [
 {
   slug: "optiq",
   title: "Optiq",
+  labels: ["Computer Vision", "Interactive Lab", "ML"],
   caption:
     "Interactive computer vision platform for configuring algorithms, comparing real outputs, and inspecting processing pipelines.",
   description:
@@ -239,6 +242,7 @@ export const projects = [
 {
   slug: "equiped",
   title: "EquipED",
+  labels: ["AI Agents", "Model Evaluation", "EdTech"],
   caption: "AI-assisted evaluation of learning materials with human feedback.",
   description:
     "EquipED helps academic reviewers evaluate learning materials against institutional standards. It combines specialized AI agents with human feedback, allowing reviewers to refine evaluations and contribute to future model improvements.",
@@ -312,6 +316,7 @@ export const projects = [
   slug: "sbcc-management-system",
   title: "SBCC Management System",
   shortTitle: "SBCC",
+  labels: ["Management System", "Backend", "REST API"],
   caption:
     "Member management and community communication in one platform.",
 
@@ -374,6 +379,7 @@ built: [
 {
   slug: "haul-thrift-marketplace",
   title: "Haul",
+  labels: ["Mobile App", "Marketplace", "Cross-Platform"],
   caption: "A cross-platform marketplace for preloved items.",
   description:
     "A cross-platform thrift marketplace that connects buyers and sellers through a single application, making it easier to discover secondhand items, manage listings, and complete purchases.",

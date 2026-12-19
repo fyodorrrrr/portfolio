@@ -3,6 +3,8 @@
 import { useState, useEffect, useRef } from "react";
 import SocialLinks from "./SocialLinks";
 
+const RESUME_HREF = "/jose-aquino-resume.pdf";
+
 const navItems = [
   { id: "home", label: "home" },
   { id: "about", label: "about" },
@@ -140,6 +142,19 @@ export default function Navbar() {
         </nav>
 
         <div className="topbar-actions">
+          <a
+            href={RESUME_HREF}
+            target="_blank"
+            rel="noreferrer"
+            className="topbar-resume"
+          >
+            resume
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+              <path d="M4 12 12 4M4 4h8v8" />
+            </svg>
+            <span className="sr-only"> (PDF, opens in a new tab)</span>
+          </a>
+          <span className="topbar-divider" aria-hidden="true" />
           <SocialLinks className="flex gap-4 social" iconClassName="w-[17px] h-[17px]" />
         </div>
 
@@ -177,6 +192,19 @@ export default function Navbar() {
                 {item.label}
               </a>
             ))}
+            <a
+              href={RESUME_HREF}
+              target="_blank"
+              rel="noreferrer"
+              onClick={() => setIsOpen(false)}
+              className="mobile-panel-resume"
+            >
+              <span>resume</span>
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+                <path d="M4 12 12 4M4 4h8v8" />
+              </svg>
+              <span className="sr-only"> (PDF, opens in a new tab)</span>
+            </a>
           </nav>
           <SocialLinks className="flex gap-5" />
         </div>

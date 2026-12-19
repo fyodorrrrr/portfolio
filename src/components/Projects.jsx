@@ -143,6 +143,13 @@ export function ProjectCard({
           </span>
         </div>
         <p>{project.caption}</p>
+        {frameless && project.labels?.length > 0 && (
+          <div className="project-caption-tags">
+            {project.labels.map((label) => (
+              <span key={label}>{label}</span>
+            ))}
+          </div>
+        )}
       </div>
     </CurtainLink>
   );
