@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, useState } from "react";
 import CredentialModal from "./CredentialModal";
-import CurtainLink from "./CurtainLink";
 
 // Short tab labels keep the /credentials filter bar scannable on a single row.
 const SHORT_CATEGORY_LABELS = {
@@ -200,36 +199,12 @@ function CredentialDetailPreview({ credential, ref }) {
     <aside ref={ref} className="credential-detail-preview" aria-label="Credential preview">
       {image && !imageFailed && (
         <div className={`credential-detail-image${certificate ? "" : " credential-detail-image--icon"}`}>
-          <img src={image} alt={certificate ? (credential.imageAlt ?? `${credential.title} certificate`) : `${credential.issuer} icon`} decoding="async" onError={() => setImageFailed(true)} />
-        </div>
-      )}
-      <h2>{credential.title}</h2>
-      {credential.description && <p className="credential-detail-description">{credential.description}</p>}
-      {(credential.related || credential.verifyUrl || credential.feature?.href) && (
-        <div className="credential-detail-actions">
-          {credential.related && (
-            <CurtainLink className="credential-modal-related" href={credential.related.href}>
-              <span className="credential-action-label">
-                {credential.related.label} <span className="credential-modal-arrow" aria-hidden="true">→</span>
-              </span>
-            </CurtainLink>
-          )}
-          {credential.verifyUrl && (
-            <a className="credential-modal-verify" href={credential.verifyUrl} target="_blank" rel="noreferrer">
-              <span className="credential-action-label">
-                Verify credential <span className="credential-modal-arrow" aria-hidden="true">↗</span>
-              </span>
-              <span className="sr-only"> (opens in a new tab)</span>
-            </a>
-          )}
-          {credential.feature?.href && (
-            <a className="credential-modal-verify" href={credential.feature.href} target="_blank" rel="noreferrer">
-              <span className="credential-action-label">
-                {credential.feature.label} <span className="credential-modal-arrow" aria-hidden="true">↗</span>
-              </span>
-              <span className="sr-only"> (opens in a new tab)</span>
-            </a>
-          )}
+          <img
+            src={image}
+            alt={certificate ? (credential.imageAlt ?? `${credential.title} certificate`) : `${credential.issuer} icon`}
+            decoding="async"
+            onError={() => setImageFailed(true)}
+          />
         </div>
       )}
     </aside>

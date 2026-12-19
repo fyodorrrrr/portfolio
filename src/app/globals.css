@@ -1845,13 +1845,10 @@ body { background-image: var(--paper-texture), var(--paper-ambient); background-
 .credential-explorer-issuer { display:block; margin-top:.4rem; color:var(--ink-soft); font-size:.82rem; line-height:1.4; }
 .credential-explorer-date { flex-shrink:0; color:var(--ink-soft); font-size:.82rem; }
 .credential-detail-preview { position:sticky; top:2rem; min-width:0; padding-top:1.5rem; }
-.credential-detail-image { margin-bottom:1.5rem; padding:.75rem; background:var(--paper-deep); border:1px solid var(--line); border-radius:12px; }
-.credential-detail-image img { display:block; width:100%; height:auto; max-height:320px; object-fit:contain; }
+.credential-detail-image { padding:.75rem; background:var(--paper-deep); border:1px solid var(--line); border-radius:12px; }
+.credential-detail-image img { display:block; width:100%; height:auto; max-height:420px; object-fit:contain; }
 .credential-detail-image--icon { padding:2rem; }
 .credential-detail-image--icon img { height:100px; }
-.credential-detail-actions { margin-top: 1rem; display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 1.5rem; }
-.credential-detail-preview h2 { margin:0; font-size:1.3rem; font-weight:500; line-height:1.4; }
-.credential-detail-description { margin:1.5rem 0 0; font-size:1rem; line-height:1.65; }
 @media (max-width:900px) { .credentials-explorer { grid-template-columns:minmax(0,1fr); } .credential-detail-preview { display:none; } .credential-explorer-row { padding:1.25rem 1rem; } }
 
 /* Sections are readable before JavaScript and if animation setup is unavailable. */
