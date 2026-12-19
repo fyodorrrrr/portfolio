@@ -1,3 +1,10 @@
+export function credentialSlug(credential) {
+  return credential.title
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+}
+
 export const credentials = [
   {
     category: "Certifications & Training",

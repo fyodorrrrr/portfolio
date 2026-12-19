@@ -1248,6 +1248,7 @@ button.credential-row:focus-visible .credential-title { color: var(--accent); }
   gap: 1.5rem;
   overflow-x: auto;
   scrollbar-width: none;
+  padding-block: 4px;
   margin-bottom: 1.75rem;
 }
 .credentials-filter::-webkit-scrollbar { display: none; }
@@ -1401,120 +1402,10 @@ button.credential-card:focus-visible .credential-card-arrow { transform: transla
   a.credential-card:hover .credential-card-arrow, button.credential-card:hover .credential-card-arrow { transform: none; }
 }
 
-/* ---------- credential modal ---------- */
-/* Native <dialog> (showModal): the top layer handles stacking and the inert background. */
-.credential-dialog {
-  /* Tailwind's reset zeroes margins, which removes the UA's margin:auto that centers a modal dialog. */
-  margin: auto;
-  inset: 0;
-  width: min(58rem, calc(100% - 3rem));
-  max-width: none;
-  max-height: none;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  color: inherit;
-  overflow: visible;
-}
-.credential-dialog::backdrop {
-  background: var(--modal-backdrop);
-  animation: credential-fade .2s ease both;
-}
-.credential-modal {
-  position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
-  gap: 2.5rem;
-  width: 100%;
-  max-width: 58rem;
-  max-height: 90vh;
-  overflow-y: auto;
-  background: var(--paper);
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  padding: 2rem;
-  animation: credential-pop .25s ease both;
-}
-@keyframes credential-fade { from { opacity: 0; } to { opacity: 1; } }
-@keyframes credential-pop { from { opacity: 0; transform: scale(.97) translateY(8px); } to { opacity: 1; transform: none; } }
-@media (prefers-reduced-motion: reduce) {
-  .credential-dialog::backdrop, .credential-modal { animation: none; }
-}
-@media (max-width: 860px) {
-  .credential-modal { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; padding: 1.25rem; }
-}
-
-.credential-modal-close {
-  position: absolute;
-  top: .9rem;
-  right: .9rem;  /* anchored to the dialog, so it stays visible while the panel scrolls */
-  z-index: 2;
-  width: 2.75rem;
-  height: 2.75rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: var(--surface-muted);
-  border: 1.5px solid var(--line-strong);
-  border-radius: 50%;
-  color: var(--ink);
-  cursor: pointer;
-  transition: background .15s ease, color .15s ease, border-color .15s ease;
-}
-.credential-modal-close svg { width: 1.1rem; height: 1.1rem; }
-.credential-modal-close:hover { background: var(--ink); border-color: var(--ink); color: var(--paper); }
-.credential-modal-close:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-
-.credential-modal-media { display: flex; flex-direction: column; gap: .75rem; min-width: 0; }
-.credential-modal-plate {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 16rem;
-  padding: clamp(.75rem, 2vw, 1.25rem);
-  background: var(--plate-tint);
-  border-radius: 10px;
-}
-.credential-modal-plate img {
-  display: block;
-  max-width: 100%;
-  max-height: min(420px, 68vh);
-  width: auto;
-  height: auto;
-  border-radius: 4px;
-  box-shadow: 0 6px 24px var(--plate-shadow);
-}
-.credential-modal-plate { cursor: zoom-in; }
-.credential-modal-plate:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
-
-/* Minimal details: title, one-sentence summary, skills, actions. Issuer and year live on the row and the certificate. */
-/* Wide screens: details sit vertically centered beside the certificate plate. */
-.credential-modal:not(.credential-modal--compact) { align-items: center; }
-.credential-modal-foot { padding-top: 1.25rem; }
-.credential-modal-foot > .credential-modal-label:first-child { margin-top: 0; }
-/* Right padding keeps long titles clear of the floating close button on desktop. */
-.credential-modal-body { display: flex; flex-direction: column; min-width: 0; padding-top: .5rem; padding-right: 3rem; }
-@media (max-width: 860px) {
-  .credential-modal-plate { min-height: 12rem; }
-  .credential-modal-body { padding-top: 0; padding-right: 0; }
-  .credential-modal--compact .credential-modal-body { padding-right: 3rem; }
-}
-.credential-modal--compact .credential-modal-body { padding-right: 3rem; padding-bottom: 0; }
-.credential-modal-body h2 { margin: 0; font-size: clamp(1.5rem, 2.2vw, 1.9rem); font-weight: 400; letter-spacing: -.02em; line-height: 1.15; }
-.credential-modal-desc { margin: .9rem 0 0; line-height: 1.6; color: var(--ink-soft); font-size: .95rem; }
+/* ---------- credential reader shared detail styles ---------- */
 .credential-modal-label { margin: 1.25rem 0 .45rem; font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-soft); }
 .credential-modal-skills { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .35rem; }
 .credential-modal-skills li { font-size: .78rem; padding: .15rem .45rem; border-radius: .22em; background: var(--surface-muted); color: var(--ink); }
-
-.credential-dialog--compact { width: min(36rem, calc(100% - 3rem)); }
-.credential-modal--compact { grid-template-columns: minmax(0, 1fr); max-width: 36rem; }
-.credential-modal-actions {
-  margin-top: 1.25rem;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: .25rem 1.5rem;
-}
 .credential-modal-related,
 .credential-modal-verify {
   display: inline-flex;
@@ -1799,14 +1690,31 @@ body { background-image: var(--paper-texture), var(--paper-ambient); background-
 }
 .credentials-view-toggle button:hover { color: var(--accent); }
 .credentials-view-toggle button:focus-visible, .credential-explorer-row:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+@media (pointer: coarse) {
+  .credentials-view-toggle button { min-height: 44px; padding: .45rem 1rem; }
+}
 @media (max-width: 640px) {
   .credentials-toolbar { gap: .5rem 1rem; border-bottom: 0; }
-  .credentials-toolbar .credentials-filter { width: 100%; border-bottom: 1px solid var(--line); margin-bottom: .25rem; gap: 1.25rem; }
+  .credentials-toolbar .credentials-filter {
+    width: 100%;
+    flex-wrap: wrap;
+    overflow-x: visible;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: .25rem;
+    gap: .25rem 1.25rem;
+  }
   .credentials-view-toggle { margin-bottom: 0; }
+  .credentials-view-toggle button { min-height: 44px; padding: .45rem 1rem; }
+  .credentials-page-list { margin-top: 1.75rem; padding-bottom: 3rem; }
+  .project-detail-bar { padding: 1rem 0; }
+  .project-detail-header { margin-top: 1rem; }
 }
 .credentials-explorer { display:grid; grid-template-columns:minmax(0,1.6fr) minmax(0,1fr); gap:clamp(2rem,4vw,4rem); align-items:start; }
 .credentials-explorer-list { position:relative; isolation:isolate; list-style:none; padding:0; margin:0; display:grid; gap:.5rem; }
 .credentials-explorer-list::before, .credential-group-rows::before { content:""; position:absolute; inset:0 0 auto; height:var(--highlight-height,0px); transform:translateY(var(--highlight-y,0px)); opacity:var(--highlight-opacity,0); border-radius:24px; background:var(--line-soft); pointer-events:none; z-index:-1; }
+@media (hover: none) {
+  .credentials-explorer-list::before, .credential-group-rows::before { display:none; }
+}
 .credential-explorer-row { position:relative; display:flex; align-items:center; justify-content:space-between; gap:1.5rem; width:100%; padding:1.5rem; min-height:88px; border:0; border-radius:24px; background:transparent; color:var(--ink); font:inherit; text-align:left; text-decoration:none; cursor:pointer; }
 .credential-explorer-row--static { cursor:default; }
 
@@ -1847,9 +1755,157 @@ body { background-image: var(--paper-texture), var(--paper-ambient); background-
 .credential-detail-preview { position:sticky; top:2rem; min-width:0; padding-top:1.5rem; }
 .credential-detail-image { padding:.75rem; background:var(--paper-deep); border:1px solid var(--line); border-radius:12px; }
 .credential-detail-image img { display:block; width:100%; height:auto; max-height:420px; object-fit:contain; }
-.credential-detail-image--icon { padding:2rem; }
-.credential-detail-image--icon img { height:100px; }
+.credential-detail-image--icon { padding:0; background:transparent; border:0; border-radius:0; display:flex; justify-content:center; }
+.credential-detail-image--icon img { width:240px; height:240px; max-height:none; }
 @media (max-width:900px) { .credentials-explorer { grid-template-columns:minmax(0,1fr); } .credential-detail-preview { display:none; } .credential-explorer-row { padding:1.25rem 1rem; } }
+
+/* Editorial credential reader: focused single-credential view */
+.credential-reader-back-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  min-width: 44px;
+  gap: .4rem;
+  padding: 0 0 .2rem;
+  border: 0;
+  border-bottom: 1px solid var(--ink-faint);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: .82rem;
+  cursor: pointer;
+  transition: color .2s ease, border-color .2s ease;
+}
+.credential-reader-back-link:hover { color: var(--ink); border-color: var(--ink); }
+.credential-reader-back-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+
+.credential-reader {
+  width: 100%;
+  max-width: var(--prose-max);
+  margin: 2rem auto 0;
+  padding-bottom: 5rem;
+  display: grid;
+  grid-template-columns: minmax(12rem, 15rem) minmax(0, 1fr);
+  gap: clamp(2.5rem, 6vw, 5.5rem);
+  align-items: start;
+}
+.credential-reader-rail {
+  position: sticky;
+  top: 2rem;
+  min-width: 0;
+  padding-top: .35rem;
+}
+.credential-reader-item-title {
+  display: block;
+  font-size: .92rem;
+  font-weight: 500;
+  line-height: 1.35;
+  color: var(--ink);
+}
+
+.credential-reader-article {
+  min-width: 0;
+  max-width: 44rem;
+}
+.credential-reader-header h1 {
+  margin: 0;
+  font-size: clamp(1.85rem, 3.2vw, 2.5rem);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -.02em;
+  color: var(--ink);
+}
+.credential-reader-issuer {
+  margin: .4rem 0 0;
+  font-size: clamp(1.05rem, 1.6vw, 1.25rem);
+  font-weight: 400;
+  line-height: 1.4;
+  color: var(--ink-soft);
+}
+.credential-reader-date {
+  margin: .9rem 0 0;
+  font-size: .74rem;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+.credential-reader-desc {
+  margin: 1.5rem 0 0;
+  font-size: 1.02rem;
+  line-height: 1.65;
+  color: var(--ink-soft);
+}
+.credential-reader-image {
+  display: block;
+  margin-top: 1.75rem;
+  padding: clamp(.75rem, 2vw, 1.25rem);
+  background: var(--paper-deep);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.credential-reader-image--link {
+  cursor: zoom-in;
+  transition: border-color .2s ease;
+}
+.credential-reader-image--link:hover,
+.credential-reader-image--link:focus-visible { border-color: var(--accent); }
+.credential-reader-image--link:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.credential-reader-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 36rem;
+  object-fit: contain;
+}
+.credential-reader-image--icon { padding:0; background:transparent; border:0; border-radius:0; width:min(300px, 100%); max-width:100%; }
+.credential-reader-image--icon img { width:100%; height:auto; aspect-ratio:1; max-height:none; }
+.credential-reader-skills-wrap { margin-top: 1.5rem; }
+.credential-reader-actions {
+  margin-top: 1.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem 1.75rem;
+}
+.credential-blur-snapshot {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  overflow: hidden;
+  pointer-events: none;
+}
+.credential-blur-snapshot:empty { display: none; }
+.credential-blur-snapshot > * { width: 100%; background: transparent; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .credential-blur-in,
+  .credential-reader-rail,
+  .credential-reader-header,
+  .credential-reader-desc,
+  .credential-reader-skills-wrap,
+  .credential-reader-actions,
+  .credentials-page-list--returning .credentials-toolbar,
+  .credentials-page-list--returning .credentials-explorer-list {
+    animation: credential-blur-sharpen 650ms cubic-bezier(.22, .68, .2, 1) both;
+  }
+}
+@keyframes credential-blur-sharpen {
+  from { opacity: 0; filter: blur(6px); }
+  to { opacity: 1; filter: blur(0px); }
+}
+@media (max-width: 900px) {
+  .credential-reader {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+  }
+  .credential-reader-rail { display: none; }
+}
+@media (max-width: 640px) {
+  .credential-reader {
+    margin-top: 1rem;
+    padding-bottom: 3rem;
+  }
+}
 
 /* Sections are readable before JavaScript and if animation setup is unavailable. */
 @media (prefers-reduced-motion: no-preference) {
