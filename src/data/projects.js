@@ -15,19 +15,19 @@ export const projects = [
     "AgriWise combines geospatial data, agricultural forecasts, and AI-powered guidance to help farmers and agricultural stakeholders explore crop opportunities, compare markets, and make more informed planning decisions.",
 
   role:
-    "Team of 3 · Responsible for backend development, RAG chatbot, and mobile UX",
+    "Team of 3 · Backend & AI Developer (FastAPI backend, RAG assistant, and mobile UX)",
 
   problem:
     "Agricultural information across CALABARZON is scattered across spreadsheets, reports, and public datasets, making it difficult for farmers and stakeholders to access localized insights. The challenge was bringing these sources together into a platform that makes forecasts, market opportunities, and agricultural guidance easier to understand and act on.",
 
   built: [
-    "Developed a RAG-powered agricultural assistant that combines trusted forecast data with cited agricultural references. Added safeguards against unsupported figures and citations to make AI-generated guidance more reliable.",
+    "Developed a farmer-focused RAG assistant combining agricultural manuals with ML forecasts and cited references, adding safeguards against unsupported figures and citations for reliable, accessible guidance.",
 
-    "Built the forecasting backend to load and validate versioned machine learning models, deliver province-level predictions, and handle missing data explicitly. Also resolved a configuration issue that prevented demand models from loading correctly.",
+    "Built FastAPI forecasting services to load and validate versioned machine learning models, serve province-level predictions, and handle missing data explicitly.",
 
-    "Developed an opportunity scoring system that compares demand, supply, and prices across provinces, adjusting weights when data is missing and withholding scores when comparisons would be unreliable.",
+    "Created an opportunity scoring system comparing demand, supply, and prices across provinces, reweighting when data is sparse and withholding scores when comparisons would be unreliable.",
 
-    "Built an explainable market recommendation engine that considers distance, market size, and data confidence, giving farmers ranked market options with transparent scoring breakdowns.",
+    "Built an explainable market recommendation engine factoring in demand, supply, prices, distance, and data confidence to give farmers ranked market options with transparent scoring breakdowns.",
   ],
 
   outcome:
@@ -35,9 +35,10 @@ export const projects = [
 
   tech: [
     "Python",
-    "GIS",
+    "FastAPI",
     "Machine Learning",
     "RAG",
+    "GIS",
     "React",
   ],
 
@@ -89,13 +90,15 @@ export const projects = [
     "Customer feedback is spread across reviews, support tickets, surveys, and social channels, making it difficult to identify emerging issues early. Most AI tools summarize feedback without showing where their conclusions come from, making it easy to overlook real trends or rely on unsupported claims.",
 
   built: [
-    "Built a drag-and-drop CSV and JSON ingestion pipeline with automated sentiment analysis, topic grouping, and weekly trend alerts. Benchmarked a local sentiment model against an LLM and found comparable overall accuracy, keeping classification local to reduce latency and API costs.",
+    "Built a CSV/JSON ingestion pipeline with automated sentiment analysis, topic grouping, and weekly trend alerts, keeping sentiment classification local after benchmarking showed LLM-comparable accuracy at lower latency and cost.",
 
-    "Evaluated keyword search, vector search, hybrid search, and reranking across 60 test queries. Selected hybrid search with reranking because keyword search captured exact references such as app versions and login codes, while vector search captured paraphrased customer complaints.",
+    "Evaluated keyword, vector, hybrid, and reranked search across 60 queries, choosing hybrid search with reranking to capture both exact references and paraphrased complaints.",
 
-    "Developed a multi-step LangGraph investigation agent in stages, progressing from basic RAG to a full verification loop. The agent queries real database statistics, refines its search when evidence is insufficient, separates observed patterns from possible explanations, and verifies every claim against cited quotes.",
+    "Built a multi-step LangGraph investigation agent that queries database statistics, refines weak searches, separates observed patterns from hypotheses, and verifies every claim against verbatim customer quotes.",
 
-    "Designed an interactive dashboard and investigation interface featuring live agent progress steps, a side-by-side citation drawer for inspecting verbatim feedback, smooth navigation transitions, and a draggable ⌘K Quick Ask overlay for running follow-ups without leaving the dashboard.",
+    "Designed an interactive dashboard and investigation UI with live agent progress steps, a side-by-side citation drawer for verbatim feedback, and a draggable ⌘K Quick Ask overlay.",
+
+    "Integrated Amazon S3 and SQS with local-first fallbacks—serving private CSVs and PDF briefs via 5-minute presigned URLs and offloading long-running ML jobs to a separate worker.",
   ],
 
   outcome:
@@ -110,6 +113,8 @@ export const projects = [
     "PostgreSQL",
     "Qdrant",
     "RAG",
+    "Amazon S3",
+    "Amazon SQS",
   ],
 
   thumbnail: {
@@ -324,27 +329,27 @@ export const projects = [
     "A centralized web-based management system that helps church staff manage member information, coordinate church activities, streamline administrative tasks, and improve communication across the congregation.",
 
   role:
-    "Team project · Responsible for backend development of member archiving, announcements, email delivery, and reminders",
+    "Team Project · Lead Backend Developer (DRF architecture, code reviews, member management, and announcements)",
 
   problem:
     "Managing member records, important dates, and community announcements through separate manual processes made day-to-day administration more difficult. The challenge was creating a centralized system where staff could maintain member information, communicate with specific groups, and keep track of upcoming events.",
 
+  built: [
+    "Led backend development in Django REST Framework and reviewed team implementations to maintain consistent DRF architecture and coding standards across the backend.",
 
-built: [
-  "Developed a soft-archive system with staff-only access, bulk operations, and transactional safeguards, preserving member history while allowing staff to manage inactive records without permanent data loss.",
+    "Built member management and soft-archiving services with role-based access, bulk operations, and transactional safeguards, preserving member history while letting staff manage inactive records safely.",
 
-  "Built an announcement and email delivery workflow with scheduled publishing, ministry-based targeting, and recipient previews, helping staff communicate with the right members more efficiently. Separated email delivery from the API layer and validated the workflow through 31 automated tests.",
+    "Developed a scheduled announcement and email delivery service with ministry-based recipient targeting and recipient previews, decoupling email delivery from the API layer and covering delivery and failure handling with 31 automated tests.",
 
-  "Implemented birthday and anniversary reminders with configurable date ranges, year-rollover handling, and leap-day support, helping staff identify upcoming occasions without manually checking member records.",
-],
-
+    "Implemented birthday and anniversary reminder services with configurable date ranges, year-rollover handling, and leap-day support to replace manual tracking of member milestones.",
+  ],
 
   outcome:
-    "Delivered backend features used by church staff for member management and community communication, supported by 31 automated tests covering announcement delivery and failure handling.",
+    "Delivered core Django REST Framework backend services for member management and community communication, backed by 31 automated tests covering announcement delivery and failure handling.",
 
   tech: [
-    "Django",
     "Python",
+    "Django REST Framework",
     "PostgreSQL",
     "REST APIs",
     "pytest",

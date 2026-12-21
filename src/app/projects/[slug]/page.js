@@ -63,7 +63,7 @@ export default async function ProjectDetail({ params }) {
             <p>{project.problem}</p>
           </div>
           <div className="project-detail-section">
-            <h2 className="eyebrow">What I built</h2>
+            <h2 className="eyebrow">What I did</h2>
             <ol className="project-built-list">
               {project.built.map((item, i) => (
                 <li key={i}>
